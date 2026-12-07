@@ -5,7 +5,9 @@ const ANABA = 'D:/onze.ltd/businesses/booth/anaba';
 const TENMON = 'C:/Users/user/Desktop/自作ゲーム/3_大型・制作中/TenmonDrill/app/data/questions.json';
 const BOOTH = id => `https://kentei-drill.booth.pm/items/${id}`;
 const SITE = 'https://kamedono213.github.io/muryou-mondai/';
-const GOAT = 'https://onze-kentei.goatcounter.com/count'; // 見られた数(GoatCounter)。アカウント作成は かずきさん
+// 見られた数: Google アナリティクス(GA4)の測定ID。BOOTHのショップ設定にも同じIDを入れて、無料ページ→BOOTHの流れを1か所で見る。
+// プロパティ作成は かずきさん(Googleのログインが要る)。IDが来たらここに入れて node build.js → push
+const GA_ID = process.env.GA_ID || '';
 
 const tenmonRaw = JSON.parse(fs.readFileSync(TENMON, 'utf8'));
 const PAGES = [
@@ -32,7 +34,7 @@ function seeded(str) { let h = 2166136261; for (const c of str) { h ^= c.charCod
 function order(q) { const r = seeded(q.id + 'web'), a = q.a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const pick = Q => { const step = Q.length / 15; return Array.from({ length: 15 }, (_, i) => Q[Math.floor(i * step)]); };
 const KANA = ['ア', 'イ', 'ウ', 'エ'];
-const goat = path => `<script data-goatcounter="${GOAT}" data-goatcounter-settings='{"path":"${path}"}' async src="https://gc.zgo.at/count.js"></script>`;
+const goat = () => GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : '';
 
 const head = (title, desc, url, color) => `<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,8 +90,8 @@ const right=b.dataset.v===q.dataset.ok;if(right)ok++;
 q.querySelectorAll('button').forEach(x=>{if(x.dataset.v===q.dataset.ok)x.classList.add('ok')});if(!right)b.classList.add('ng');
 q.querySelector('.r').textContent=right?'⭕ 正解！':'❌ ざんねん。正解は「'+q.dataset.ok+'」';sc.textContent=ok+' / '+done+' 問正解';
 if(done===${qs.length}){const e=document.getElementById('end');e.style.display='block';document.getElementById('endt').textContent='${qs.length}問中 '+ok+'問 正解でした';
-if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/${P.dir}/finish',event:true});}})});
-document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/${P.dir}/to-booth',event:true});}));
+if(window.gtag)gtag('event','quiz_finish',{exam:'${P.dir}',score:ok});}})});
+document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','to_booth',{exam:'${P.dir}'});}));
 </script></body></html>`;
   fs.mkdirSync(path.join(out, P.dir), { recursive: true });
   fs.writeFileSync(path.join(out, P.dir, 'index.html'), html);

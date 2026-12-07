@@ -17,7 +17,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
 .cta{background:#fff;border:3px solid #7a1d12;border-radius:14px;padding:16px;margin:16px 0}.cta h2{margin:0 0 6px;font-size:18px;color:#7a1d12}
 .btn{display:inline-block;background:#7a1d12;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:11px 20px;margin-top:8px}
 .sub{color:#555;font-size:14px}footer{max-width:720px;margin:0 auto;padding:10px 16px 40px;font-size:12.5px;color:#68707e}a{color:#7a1d12}
-</style><script data-goatcounter="https://onze-kentei.goatcounter.com/count" data-goatcounter-settings='{"path":"/heishu/"}' async src="https://gc.zgo.at/count.js"></script></head><body>
+</style></head><body>
 <header><h1>危険物取扱者 丙種 問題 無料｜練習15問(解説・出典つき)</h1><p>危険物取扱者 丙種の「法令」「燃焼・消火」「危険物の性質」から、15問を無料で解けます。答えを選ぶとすぐに正解と解説、出典(条文名など)が出ます。</p></header>
 <main><div class="score"><span>危険物取扱者 丙種 練習15問</span><span id="sc">0 / 0 問正解</span></div>
 <section class="q" data-ok="軽油"><h2><b>問1</b>丙種危険物取扱者が取り扱うことができる危険物はどれか。</h2>
@@ -82,6 +82,6 @@ const right=b.dataset.v===q.dataset.ok;if(right)ok++;
 q.querySelectorAll('button').forEach(x=>{if(x.dataset.v===q.dataset.ok)x.classList.add('ok')});if(!right)b.classList.add('ng');
 q.querySelector('.r').textContent=right?'⭕ 正解！':'❌ ざんねん。正解は「'+q.dataset.ok+'」';sc.textContent=ok+' / '+done+' 問正解';
 if(done===15){const e=document.getElementById('end');e.style.display='block';document.getElementById('endt').textContent='15問中 '+ok+'問 正解でした';
-if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/heishu/finish',event:true});}})});
-document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'/heishu/to-booth',event:true});}));
+if(window.gtag)gtag('event','quiz_finish',{exam:'heishu',score:ok});}})});
+document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','to_booth',{exam:'heishu'});}));
 </script></body></html>
