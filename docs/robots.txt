@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kamedono213.github.io/muryou-mondai/sitemap.xml
